@@ -1,0 +1,205 @@
+{
+  "payload_bytes": 256,
+  "space": [
+    {
+      "n_commands": 1000,
+      "bitmap_bytes": 125,
+      "bitmap_theory_bytes": 125,
+      "bitmap_journal_bytes": 3976,
+      "contiguous_bytes": 70,
+      "space_ratio": 1.8
+    },
+    {
+      "n_commands": 10000,
+      "bitmap_bytes": 1250,
+      "bitmap_theory_bytes": 1250,
+      "bitmap_journal_bytes": 48977,
+      "contiguous_bytes": 72,
+      "space_ratio": 17.4
+    },
+    {
+      "n_commands": 100000,
+      "bitmap_bytes": 12500,
+      "bitmap_theory_bytes": 12500,
+      "bitmap_journal_bytes": 588978,
+      "contiguous_bytes": 74,
+      "space_ratio": 168.9
+    },
+    {
+      "n_commands": 1000000,
+      "bitmap_bytes": 125000,
+      "bitmap_theory_bytes": 125000,
+      "bitmap_journal_bytes": 6888980,
+      "contiguous_bytes": 75,
+      "space_ratio": 1666.7
+    }
+  ],
+  "cost": [
+    {
+      "trace": "old-v1-contiguous",
+      "backend": "bitmap",
+      "episodes": 3,
+      "resend_messages": 10,
+      "resend_bytes": 2560,
+      "confirmed_resent": 0,
+      "gap_skipped": 0,
+      "violations": 0
+    },
+    {
+      "trace": "old-v1-contiguous",
+      "backend": "contiguous_prefix",
+      "episodes": 3,
+      "resend_messages": 10,
+      "resend_bytes": 2560,
+      "confirmed_resent": 0,
+      "gap_skipped": 0,
+      "violations": 0
+    },
+    {
+      "trace": "old-v1-contiguous",
+      "backend": "contiguous_wire",
+      "episodes": 3,
+      "resend_messages": 10,
+      "resend_bytes": 2560,
+      "confirmed_resent": 0,
+      "gap_skipped": 0,
+      "violations": 0
+    },
+    {
+      "trace": "old-v1-contiguous",
+      "backend": "cursor_max_unsafe",
+      "episodes": 3,
+      "resend_messages": 10,
+      "resend_bytes": 2560,
+      "confirmed_resent": 0,
+      "gap_skipped": 0,
+      "violations": 0
+    },
+    {
+      "trace": "new-v2-pointwise-gaps",
+      "backend": "bitmap",
+      "episodes": 3,
+      "resend_messages": 125,
+      "resend_bytes": 32000,
+      "confirmed_resent": 0,
+      "gap_skipped": 0,
+      "violations": 0
+    },
+    {
+      "trace": "new-v2-pointwise-gaps",
+      "backend": "contiguous_prefix",
+      "episodes": 3,
+      "resend_messages": 344,
+      "resend_bytes": 88064,
+      "confirmed_resent": 219,
+      "gap_skipped": 0,
+      "violations": 219
+    },
+    {
+      "trace": "new-v2-pointwise-gaps",
+      "backend": "contiguous_wire",
+      "episodes": 3,
+      "resend_messages": 350,
+      "resend_bytes": 89600,
+      "confirmed_resent": 225,
+      "gap_skipped": 0,
+      "violations": 225
+    },
+    {
+      "trace": "new-v2-pointwise-gaps",
+      "backend": "cursor_max_unsafe",
+      "episodes": 3,
+      "resend_messages": 1,
+      "resend_bytes": 256,
+      "confirmed_resent": 0,
+      "gap_skipped": 124,
+      "violations": 124
+    },
+    {
+      "trace": "mixed-cross-version",
+      "backend": "bitmap",
+      "episodes": 3,
+      "resend_messages": 9,
+      "resend_bytes": 2304,
+      "confirmed_resent": 0,
+      "gap_skipped": 0,
+      "violations": 0
+    },
+    {
+      "trace": "mixed-cross-version",
+      "backend": "contiguous_prefix",
+      "episodes": 3,
+      "resend_messages": 12,
+      "resend_bytes": 3072,
+      "confirmed_resent": 3,
+      "gap_skipped": 0,
+      "violations": 3
+    },
+    {
+      "trace": "mixed-cross-version",
+      "backend": "contiguous_wire",
+      "episodes": 3,
+      "resend_messages": 14,
+      "resend_bytes": 3584,
+      "confirmed_resent": 5,
+      "gap_skipped": 0,
+      "violations": 5
+    },
+    {
+      "trace": "mixed-cross-version",
+      "backend": "cursor_max_unsafe",
+      "episodes": 3,
+      "resend_messages": 7,
+      "resend_bytes": 1792,
+      "confirmed_resent": 0,
+      "gap_skipped": 2,
+      "violations": 2
+    },
+    {
+      "trace": "overlap-ranges",
+      "backend": "bitmap",
+      "episodes": 2,
+      "resend_messages": 2,
+      "resend_bytes": 512,
+      "confirmed_resent": 0,
+      "gap_skipped": 0,
+      "violations": 0
+    },
+    {
+      "trace": "overlap-ranges",
+      "backend": "contiguous_prefix",
+      "episodes": 2,
+      "resend_messages": 3,
+      "resend_bytes": 768,
+      "confirmed_resent": 1,
+      "gap_skipped": 0,
+      "violations": 1
+    },
+    {
+      "trace": "overlap-ranges",
+      "backend": "contiguous_wire",
+      "episodes": 2,
+      "resend_messages": 6,
+      "resend_bytes": 1536,
+      "confirmed_resent": 4,
+      "gap_skipped": 0,
+      "violations": 4
+    },
+    {
+      "trace": "overlap-ranges",
+      "backend": "cursor_max_unsafe",
+      "episodes": 2,
+      "resend_messages": 1,
+      "resend_bytes": 256,
+      "confirmed_resent": 0,
+      "gap_skipped": 1,
+      "violations": 1
+    }
+  ],
+  "charts": [
+    "/workspace/output/comparison-space.svg",
+    "/workspace/output/comparison-resend.svg"
+  ],
+  "markdown": "/workspace/output/comparison.md",
+  "csv": "/workspace/output/comparison.csv"
+}

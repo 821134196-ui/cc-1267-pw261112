@@ -1,0 +1,4 @@
+{"ts":1796184600.5788875,"client":"c-restart","ops":[{"kind":"point","seqs":[1,2,3,4,5,7,9]}]}
+{"ts":1796184600.8289394,"client":"c-restart","ops":[{"kind":"point","seqs":[6,8,10,11,12]}]}
+{"ts":1796184601.080608,"client":"c-restart","ops":[{"kind":"point","seqs":[13,14,15]}]}
+{"ts":1796184601.3279917,"client":"c-restart","ops":[{"kind":"point","seqs":[16,17,18]}]}

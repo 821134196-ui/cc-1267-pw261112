@@ -1,0 +1,7 @@
+{
+  "ack_backend": "bitmap",
+  "control_port": 45699,
+  "host": "127.0.0.1",
+  "pid": 750,
+  "port": 59663
+}

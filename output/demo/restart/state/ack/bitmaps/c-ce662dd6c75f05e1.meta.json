@@ -1,0 +1,8 @@
+{
+  "bit_for_seq": "seq-1",
+  "bytes": 3,
+  "client_id": "c-restart",
+  "confirmed_count": 18,
+  "encoding": "packed-bitmap",
+  "max_seq_covered": 24
+}

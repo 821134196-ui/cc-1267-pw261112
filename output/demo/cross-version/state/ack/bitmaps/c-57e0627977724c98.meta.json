@@ -1,0 +1,8 @@
+{
+  "bit_for_seq": "seq-1",
+  "bytes": 2,
+  "client_id": "cv-client",
+  "confirmed_count": 12,
+  "encoding": "packed-bitmap",
+  "max_seq_covered": 16
+}

@@ -1,0 +1,25 @@
+table,trace,backend,n_commands,resend_messages,resend_bytes,confirmed_resent,gap_skipped,state_bytes,note
+space,space,bitmap,1000,,,,,125,theory=125;journal=3976
+space,space,contiguous,1000,,,,,70,single cursor JSON file
+space,space,bitmap,10000,,,,,1250,theory=1250;journal=48977
+space,space,contiguous,10000,,,,,72,single cursor JSON file
+space,space,bitmap,100000,,,,,12500,theory=12500;journal=588978
+space,space,contiguous,100000,,,,,74,single cursor JSON file
+space,space,bitmap,1000000,,,,,125000,theory=125000;journal=6888980
+space,space,contiguous,1000000,,,,,75,single cursor JSON file
+cost,old-v1-contiguous,bitmap,,10,2560,0,0,,episodes=3
+cost,old-v1-contiguous,contiguous_prefix,,10,2560,0,0,,episodes=3
+cost,old-v1-contiguous,contiguous_wire,,10,2560,0,0,,episodes=3
+cost,old-v1-contiguous,cursor_max_unsafe,,10,2560,0,0,,episodes=3
+cost,new-v2-pointwise-gaps,bitmap,,125,32000,0,0,,episodes=3
+cost,new-v2-pointwise-gaps,contiguous_prefix,,344,88064,219,0,,episodes=3
+cost,new-v2-pointwise-gaps,contiguous_wire,,350,89600,225,0,,episodes=3
+cost,new-v2-pointwise-gaps,cursor_max_unsafe,,1,256,0,124,,episodes=3
+cost,mixed-cross-version,bitmap,,9,2304,0,0,,episodes=3
+cost,mixed-cross-version,contiguous_prefix,,12,3072,3,0,,episodes=3
+cost,mixed-cross-version,contiguous_wire,,14,3584,5,0,,episodes=3
+cost,mixed-cross-version,cursor_max_unsafe,,7,1792,0,2,,episodes=3
+cost,overlap-ranges,bitmap,,2,512,0,0,,episodes=2
+cost,overlap-ranges,contiguous_prefix,,3,768,1,0,,episodes=2
+cost,overlap-ranges,contiguous_wire,,6,1536,4,0,,episodes=2
+cost,overlap-ranges,cursor_max_unsafe,,1,256,0,1,,episodes=2

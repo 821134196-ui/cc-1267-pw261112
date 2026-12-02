@@ -1,0 +1,597 @@
+{
+  "generated_at": "2026-12-02T12:10:03",
+  "python": "3.11.2",
+  "all_passed": true,
+  "scenarios": [
+    {
+      "id": "restart",
+      "title": "进程重启 + 暂存/持久分离",
+      "passed": true,
+      "evidence": {
+        "port": 51123,
+        "emitted_initial": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "replay_after_sigkill": [
+          6,
+          8,
+          10,
+          11,
+          12
+        ],
+        "confirmed_after_recovery": 12,
+        "emitted_second": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "replay_after_sigterm": [
+          16,
+          17,
+          18
+        ],
+        "final_state": {
+          "c-restart": {
+            "backend": "bitmap",
+            "confirmed_count": 18,
+            "contiguous_frontier": 18,
+            "bitmap_bytes": 3,
+            "bitmap_bits_per_command": 1.0
+          }
+        },
+        "bitmap_snapshot_bytes": 3
+      }
+    },
+    {
+      "id": "cross-version",
+      "title": "跨版本重连",
+      "passed": true,
+      "evidence": {
+        "port": 49611,
+        "v2_reconnect_gaps": [
+          6,
+          8,
+          11,
+          12
+        ],
+        "v1_fallback_replay": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "v1_fallback_overlap_resent": [
+          7,
+          9,
+          10
+        ],
+        "final_confirmed": 12
+      }
+    },
+    {
+      "id": "overlap",
+      "title": "确认范围重叠",
+      "passed": true,
+      "evidence": {
+        "port": 59663,
+        "ack_results": [
+          {
+            "batch": "A point[1,2,3]",
+            "result": {
+              "kind": "point",
+              "newly": [
+                1,
+                2,
+                3
+              ],
+              "overlap": []
+            }
+          },
+          {
+            "batch": "B range upto=5",
+            "result": {
+              "kind": "range",
+              "newly": [
+                4,
+                5
+              ],
+              "overlap": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "batch": "C point[2,4] duplicate",
+            "result": {
+              "kind": "point",
+              "newly": [],
+              "overlap": [
+                2,
+                4
+              ]
+            }
+          },
+          {
+            "batch": "D range upto=7",
+            "result": {
+              "kind": "range",
+              "newly": [
+                6,
+                7
+              ],
+              "overlap": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          {
+            "batch": "E point[9]",
+            "result": {
+              "kind": "point",
+              "newly": [
+                9
+              ],
+              "overlap": []
+            }
+          },
+          {
+            "batch": "G retried range upto=7",
+            "result": {
+              "kind": "range",
+              "newly": [],
+              "overlap": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          }
+        ],
+        "state_before_reconnect": {
+          "backend": "bitmap",
+          "confirmed_count": 8,
+          "contiguous_frontier": 7,
+          "bitmap_bytes": 2,
+          "bitmap_bits_per_command": 1.0
+        },
+        "replay_gaps": [
+          8,
+          10
+        ]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "scenario": "restart",
+      "name": "12 条命令全部投递到在线客户端",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "restart",
+      "name": "P 批次落盘：newly 恰为 P，无重叠",
+      "ok": true,
+      "detail": "newly=[1, 2, 3, 4, 5, 7, 9]"
+    },
+    {
+      "scenario": "restart",
+      "name": "S 批次停留在连接内 AckStage（未持久化）",
+      "ok": true,
+      "detail": "mid=c-restart-m2"
+    },
+    {
+      "scenario": "restart",
+      "name": "崩溃重启后重放集合 = 1..12 \\ 已持久化P = {6,8,10,11,12}",
+      "ok": true,
+      "detail": "实际=[6, 8, 10, 11, 12]"
+    },
+    {
+      "scenario": "restart",
+      "name": "已持久化的 P={1..5,7,9} 一条都没有重发（不反复重发已确认）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "restart",
+      "name": "客户端本地去重把重放的 5 条全部识别为重复投递（at-least-once 幂等）",
+      "ok": true,
+      "detail": "dup 标记={6: True, 8: True, 10: True, 11: True, 12: True}"
+    },
+    {
+      "scenario": "restart",
+      "name": "重放 ack 全部 newly 落盘",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "restart",
+      "name": "持久确认计数 = 12",
+      "ok": true,
+      "detail": "confirmed_count=12"
+    },
+    {
+      "scenario": "restart",
+      "name": "全部确认后重连 replay_seqs=[]",
+      "ok": true,
+      "detail": "replay=[]"
+    },
+    {
+      "scenario": "restart",
+      "name": "{13,14,15} 处于暂存未持久化",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "restart",
+      "name": "优雅停止已把暂存的 {13,14,15} 落盘：重启后只重放真正未确认的 {16,17,18}",
+      "ok": true,
+      "detail": "实际=[16, 17, 18]"
+    },
+    {
+      "scenario": "restart",
+      "name": "1..18 全部持久确认后重连 replay_seqs=[]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "restart",
+      "name": "最终位图快照：18 条命令仅占 ceil(18/8)=3 字节（1 bit/命令）",
+      "ok": true,
+      "detail": "files=['c-ce662dd6c75f05e1.bin'] bytes=3"
+    },
+    {
+      "scenario": "cross-version",
+      "name": "首个 hello 协商为 protocol=v1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "cross-version",
+      "name": "v1 区间 ack [1..3] 转成位图前缀",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "cross-version",
+      "name": "v1→v2 升级重连：网关按位图精确重放未确认的 {4,5,6,7,8}（区间确认被尊重）",
+      "ok": true,
+      "detail": "protocol=v2 replay=[4, 5, 6, 7, 8]"
+    },
+    {
+      "scenario": "cross-version",
+      "name": "v2 逐条 ack 精确落盘（newly 与发送集合一致）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "cross-version",
+      "name": "带缺口重连：replay={6,8,11,12}，不跳缺口、不重发已确认",
+      "ok": true,
+      "detail": "replay=[6, 8, 11, 12]"
+    },
+    {
+      "scenario": "cross-version",
+      "name": "v1 回退重连拿到连续后缀 [6..12]：所有真实缺口 {6,8,11,12} 均被覆盖（不跳缺口）",
+      "ok": true,
+      "detail": "replay=[6, 7, 8, 9, 10, 11, 12]"
+    },
+    {
+      "scenario": "cross-version",
+      "name": "量化旧协议兼容税：位图中已逐条确认的孤岛 {7,9,10} 被连续后缀保守重送（客户端去重兜底）",
+      "ok": true,
+      "detail": "overlap_resent=[7, 9, 10]"
+    },
+    {
+      "scenario": "cross-version",
+      "name": "重叠区间合并：newly={6,8,11,12}，overlap=此前已确认的 8 条",
+      "ok": true,
+      "detail": "newly=[6, 8, 11, 12] overlap=[1, 2, 3, 4, 5, 7, 9, 10]"
+    },
+    {
+      "scenario": "cross-version",
+      "name": "区间合并后 v2 重连 replay_seqs=[]（两种协议看到同一持久状态）",
+      "ok": true,
+      "detail": "replay=[]"
+    },
+    {
+      "scenario": "cross-version",
+      "name": "共享持久确认计数 = 12",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "overlap",
+      "name": "A：newly=[1,2,3]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "overlap",
+      "name": "B：区间重叠 {1,2,3} 计入 overlap，仅新增 {4,5}",
+      "ok": true,
+      "detail": "newly=[4, 5] overlap=[1, 2, 3]"
+    },
+    {
+      "scenario": "overlap",
+      "name": "C：重复 ack 不改变状态，全部计为 overlap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "overlap",
+      "name": "D：新增 {6,7}，overlap=[1..5]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "overlap",
+      "name": "E：newly=[9]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "overlap",
+      "name": "持久状态 = 连续前缀 1..7 + 孤岛 9（confirmed=8, frontier=7）",
+      "ok": true,
+      "detail": "state={'backend': 'bitmap', 'confirmed_count': 8, 'contiguous_frontier': 7, 'bitmap_bytes': 2, 'bitmap_bits_per_command': 1.0}"
+    },
+    {
+      "scenario": "overlap",
+      "name": "重放集合恰为 {8,10}",
+      "ok": true,
+      "detail": "replay=[8, 10]"
+    },
+    {
+      "scenario": "overlap",
+      "name": "缺口确认 newly=[8,10]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "overlap",
+      "name": "重试的重叠区间全部命中 overlap=[1..7]，无新增、无报错",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "overlap",
+      "name": "最终重连 replay_seqs=[]",
+      "ok": true,
+      "detail": "replay=[]"
+    }
+  ],
+  "benchmark_summary": {
+    "space": [
+      {
+        "n_commands": 1000,
+        "bitmap_bytes": 125,
+        "bitmap_theory_bytes": 125,
+        "bitmap_journal_bytes": 3976,
+        "contiguous_bytes": 70,
+        "space_ratio": 1.8
+      },
+      {
+        "n_commands": 10000,
+        "bitmap_bytes": 1250,
+        "bitmap_theory_bytes": 1250,
+        "bitmap_journal_bytes": 48977,
+        "contiguous_bytes": 72,
+        "space_ratio": 17.4
+      },
+      {
+        "n_commands": 100000,
+        "bitmap_bytes": 12500,
+        "bitmap_theory_bytes": 12500,
+        "bitmap_journal_bytes": 588978,
+        "contiguous_bytes": 74,
+        "space_ratio": 168.9
+      },
+      {
+        "n_commands": 1000000,
+        "bitmap_bytes": 125000,
+        "bitmap_theory_bytes": 125000,
+        "bitmap_journal_bytes": 6888980,
+        "contiguous_bytes": 75,
+        "space_ratio": 1666.7
+      }
+    ],
+    "cost": [
+      {
+        "trace": "old-v1-contiguous",
+        "backend": "bitmap",
+        "episodes": 3,
+        "resend_messages": 10,
+        "resend_bytes": 2560,
+        "confirmed_resent": 0,
+        "gap_skipped": 0,
+        "violations": 0
+      },
+      {
+        "trace": "old-v1-contiguous",
+        "backend": "contiguous_prefix",
+        "episodes": 3,
+        "resend_messages": 10,
+        "resend_bytes": 2560,
+        "confirmed_resent": 0,
+        "gap_skipped": 0,
+        "violations": 0
+      },
+      {
+        "trace": "old-v1-contiguous",
+        "backend": "contiguous_wire",
+        "episodes": 3,
+        "resend_messages": 10,
+        "resend_bytes": 2560,
+        "confirmed_resent": 0,
+        "gap_skipped": 0,
+        "violations": 0
+      },
+      {
+        "trace": "old-v1-contiguous",
+        "backend": "cursor_max_unsafe",
+        "episodes": 3,
+        "resend_messages": 10,
+        "resend_bytes": 2560,
+        "confirmed_resent": 0,
+        "gap_skipped": 0,
+        "violations": 0
+      },
+      {
+        "trace": "new-v2-pointwise-gaps",
+        "backend": "bitmap",
+        "episodes": 3,
+        "resend_messages": 125,
+        "resend_bytes": 32000,
+        "confirmed_resent": 0,
+        "gap_skipped": 0,
+        "violations": 0
+      },
+      {
+        "trace": "new-v2-pointwise-gaps",
+        "backend": "contiguous_prefix",
+        "episodes": 3,
+        "resend_messages": 344,
+        "resend_bytes": 88064,
+        "confirmed_resent": 219,
+        "gap_skipped": 0,
+        "violations": 219
+      },
+      {
+        "trace": "new-v2-pointwise-gaps",
+        "backend": "contiguous_wire",
+        "episodes": 3,
+        "resend_messages": 350,
+        "resend_bytes": 89600,
+        "confirmed_resent": 225,
+        "gap_skipped": 0,
+        "violations": 225
+      },
+      {
+        "trace": "new-v2-pointwise-gaps",
+        "backend": "cursor_max_unsafe",
+        "episodes": 3,
+        "resend_messages": 1,
+        "resend_bytes": 256,
+        "confirmed_resent": 0,
+        "gap_skipped": 124,
+        "violations": 124
+      },
+      {
+        "trace": "mixed-cross-version",
+        "backend": "bitmap",
+        "episodes": 3,
+        "resend_messages": 9,
+        "resend_bytes": 2304,
+        "confirmed_resent": 0,
+        "gap_skipped": 0,
+        "violations": 0
+      },
+      {
+        "trace": "mixed-cross-version",
+        "backend": "contiguous_prefix",
+        "episodes": 3,
+        "resend_messages": 12,
+        "resend_bytes": 3072,
+        "confirmed_resent": 3,
+        "gap_skipped": 0,
+        "violations": 3
+      },
+      {
+        "trace": "mixed-cross-version",
+        "backend": "contiguous_wire",
+        "episodes": 3,
+        "resend_messages": 14,
+        "resend_bytes": 3584,
+        "confirmed_resent": 5,
+        "gap_skipped": 0,
+        "violations": 5
+      },
+      {
+        "trace": "mixed-cross-version",
+        "backend": "cursor_max_unsafe",
+        "episodes": 3,
+        "resend_messages": 7,
+        "resend_bytes": 1792,
+        "confirmed_resent": 0,
+        "gap_skipped": 2,
+        "violations": 2
+      },
+      {
+        "trace": "overlap-ranges",
+        "backend": "bitmap",
+        "episodes": 2,
+        "resend_messages": 2,
+        "resend_bytes": 512,
+        "confirmed_resent": 0,
+        "gap_skipped": 0,
+        "violations": 0
+      },
+      {
+        "trace": "overlap-ranges",
+        "backend": "contiguous_prefix",
+        "episodes": 2,
+        "resend_messages": 3,
+        "resend_bytes": 768,
+        "confirmed_resent": 1,
+        "gap_skipped": 0,
+        "violations": 1
+      },
+      {
+        "trace": "overlap-ranges",
+        "backend": "contiguous_wire",
+        "episodes": 2,
+        "resend_messages": 6,
+        "resend_bytes": 1536,
+        "confirmed_resent": 4,
+        "gap_skipped": 0,
+        "violations": 4
+      },
+      {
+        "trace": "overlap-ranges",
+        "backend": "cursor_max_unsafe",
+        "episodes": 2,
+        "resend_messages": 1,
+        "resend_bytes": 256,
+        "confirmed_resent": 0,
+        "gap_skipped": 1,
+        "violations": 1
+      }
+    ],
+    "artifacts": {
+      "markdown": "/workspace/output/comparison.md",
+      "csv": "/workspace/output/comparison.csv",
+      "charts": [
+        "/workspace/output/comparison-space.svg",
+        "/workspace/output/comparison-resend.svg"
+      ]
+    }
+  }
+}

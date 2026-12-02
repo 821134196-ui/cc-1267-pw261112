@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="Helvetica,Arial,'Noto Sans CJK SC',sans-serif">
+<rect width="980" height="520" fill="#ffffff"/>
+<text x="490.0" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a202c">重送消息总数（全部重连边界汇总）</text>
+<rect x="244.6" y="46" width="14" height="14" fill="#2563eb" rx="2"/>
+<text x="264.6" y="57" font-size="12.5" fill="#1a202c">位图·精确</text>
+<rect x="355.6" y="46" width="14" height="14" fill="#f59e0b" rx="2"/>
+<text x="375.6" y="57" font-size="12.5" fill="#1a202c">连续·最优前缀</text>
+<rect x="490.6" y="46" width="14" height="14" fill="#94a3b8" rx="2"/>
+<text x="510.6" y="57" font-size="12.5" fill="#1a202c">连续·仅区间</text>
+<rect x="613.5" y="46" width="14" height="14" fill="#dc2626" rx="2"/>
+<text x="633.5" y="57" font-size="12.5" fill="#1a202c">max游标·跳缺口</text>
+<line x1="72" y1="330.8" x2="956" y2="330.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="334.8" text-anchor="end" font-size="11" fill="#4a5568">80</text>
+<line x1="72" y1="269.6" x2="956" y2="269.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="273.6" text-anchor="end" font-size="11" fill="#4a5568">161</text>
+<line x1="72" y1="208.4" x2="956" y2="208.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="212.4" text-anchor="end" font-size="11" fill="#4a5568">241</text>
+<line x1="72" y1="147.2" x2="956" y2="147.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="151.2" text-anchor="end" font-size="11" fill="#4a5568">322</text>
+<line x1="72" y1="86.0" x2="956" y2="86.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="90.0" text-anchor="end" font-size="11" fill="#4a5568">402</text>
+<line x1="72" y1="86" x2="72" y2="392" stroke="#2d3748" stroke-width="1.5"/>
+<line x1="72" y1="392" x2="956" y2="392" stroke="#2d3748" stroke-width="1.5"/>
+<text x="20" y="239.0" font-size="12" fill="#2d3748" transform="rotate(-90 20 239.0)" text-anchor="middle">resent commands</text>
+<text x="182.5" y="410" text-anchor="middle" font-size="12" fill="#2d3748">old-v1-contiguous</text>
+<rect x="94.1" y="384.4" width="41.2" height="7.6" fill="#2563eb" rx="2"><title>位图·精确 @ old-v1-contiguous: 10</title></rect>
+<text x="114.7" y="380.4" text-anchor="middle" font-size="9.5" fill="#2d3748">10</text>
+<rect x="138.3" y="384.4" width="41.2" height="7.6" fill="#f59e0b" rx="2"><title>连续·最优前缀 @ old-v1-contiguous: 10</title></rect>
+<text x="158.9" y="380.4" text-anchor="middle" font-size="9.5" fill="#2d3748">10</text>
+<rect x="182.5" y="384.4" width="41.2" height="7.6" fill="#94a3b8" rx="2"><title>连续·仅区间 @ old-v1-contiguous: 10</title></rect>
+<text x="203.1" y="380.4" text-anchor="middle" font-size="9.5" fill="#2d3748">10</text>
+<rect x="226.7" y="384.4" width="41.2" height="7.6" fill="#dc2626" rx="2"><title>max游标·跳缺口 @ old-v1-contiguous: 10</title></rect>
+<text x="247.3" y="380.4" text-anchor="middle" font-size="9.5" fill="#2d3748">10</text>
+<text x="403.5" y="410" text-anchor="middle" font-size="12" fill="#2d3748">new-v2-pointwise-gaps</text>
+<rect x="315.1" y="297.0" width="41.2" height="95.0" fill="#2563eb" rx="2"><title>位图·精确 @ new-v2-pointwise-gaps: 125</title></rect>
+<text x="335.7" y="293.0" text-anchor="middle" font-size="9.5" fill="#2d3748">125</text>
+<rect x="359.3" y="130.5" width="41.2" height="261.5" fill="#f59e0b" rx="2"><title>连续·最优前缀 @ new-v2-pointwise-gaps: 344</title></rect>
+<text x="379.9" y="126.5" text-anchor="middle" font-size="9.5" fill="#2d3748">344</text>
+<rect x="403.5" y="125.9" width="41.2" height="266.1" fill="#94a3b8" rx="2"><title>连续·仅区间 @ new-v2-pointwise-gaps: 350</title></rect>
+<text x="424.1" y="121.9" text-anchor="middle" font-size="9.5" fill="#2d3748">350</text>
+<rect x="447.7" y="391.2" width="41.2" height="1.0" fill="#dc2626" rx="2"><title>max游标·跳缺口 @ new-v2-pointwise-gaps: 1</title></rect>
+<text x="468.3" y="387.2" text-anchor="middle" font-size="9.5" fill="#2d3748">1</text>
+<text x="624.5" y="410" text-anchor="middle" font-size="12" fill="#2d3748">mixed-cross-version</text>
+<rect x="536.1" y="385.2" width="41.2" height="6.8" fill="#2563eb" rx="2"><title>位图·精确 @ mixed-cross-version: 9</title></rect>
+<text x="556.7" y="381.2" text-anchor="middle" font-size="9.5" fill="#2d3748">9</text>
+<rect x="580.3" y="382.9" width="41.2" height="9.1" fill="#f59e0b" rx="2"><title>连续·最优前缀 @ mixed-cross-version: 12</title></rect>
+<text x="600.9" y="378.9" text-anchor="middle" font-size="9.5" fill="#2d3748">12</text>
+<rect x="624.5" y="381.4" width="41.2" height="10.6" fill="#94a3b8" rx="2"><title>连续·仅区间 @ mixed-cross-version: 14</title></rect>
+<text x="645.1" y="377.4" text-anchor="middle" font-size="9.5" fill="#2d3748">14</text>
+<rect x="668.7" y="386.7" width="41.2" height="5.3" fill="#dc2626" rx="2"><title>max游标·跳缺口 @ mixed-cross-version: 7</title></rect>
+<text x="689.3" y="382.7" text-anchor="middle" font-size="9.5" fill="#2d3748">7</text>
+<text x="845.5" y="410" text-anchor="middle" font-size="12" fill="#2d3748">overlap-ranges</text>
+<rect x="757.1" y="390.5" width="41.2" height="1.5" fill="#2563eb" rx="2"><title>位图·精确 @ overlap-ranges: 2</title></rect>
+<text x="777.7" y="386.5" text-anchor="middle" font-size="9.5" fill="#2d3748">2</text>
+<rect x="801.3" y="389.7" width="41.2" height="2.3" fill="#f59e0b" rx="2"><title>连续·最优前缀 @ overlap-ranges: 3</title></rect>
+<text x="821.9" y="385.7" text-anchor="middle" font-size="9.5" fill="#2d3748">3</text>
+<rect x="845.5" y="387.4" width="41.2" height="4.6" fill="#94a3b8" rx="2"><title>连续·仅区间 @ overlap-ranges: 6</title></rect>
+<text x="866.1" y="383.4" text-anchor="middle" font-size="9.5" fill="#2d3748">6</text>
+<rect x="889.7" y="391.2" width="41.2" height="1.0" fill="#dc2626" rx="2"><title>max游标·跳缺口 @ overlap-ranges: 1</title></rect>
+<text x="910.3" y="387.2" text-anchor="middle" font-size="9.5" fill="#2d3748">1</text>
+</svg>

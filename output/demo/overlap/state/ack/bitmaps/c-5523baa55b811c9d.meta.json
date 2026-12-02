@@ -1,0 +1,8 @@
+{
+  "bit_for_seq": "seq-1",
+  "bytes": 2,
+  "client_id": "ov-client",
+  "confirmed_count": 10,
+  "encoding": "packed-bitmap",
+  "max_seq_covered": 16
+}
